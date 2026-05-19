@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "category": "瑜珈",
+    "category_en": "Yoga",
+    "updated": "2026-05-19",
+    "competitor_count": 0,
+    "competitor_course_count": 0,
+    "note": "No competitor data yet — sheet is empty."
+  },
+  "hspace": {
+    "facility": 4,
+    "courses": []
+  },
+  "competitors": [],
+  "map_markers": [
+    {
+      "name": "h-Space 幸薈",
+      "type": "hs",
+      "lat": 22.2682,
+      "lng": 114.1333,
+      "area": "港島·薄扶林",
+      "popup_price": ""
+    },
+    {
+      "name": "香港體育會（荃景圍）",
+      "type": "prv",
+      "lat": 22.3762,
+      "lng": 114.1134,
+      "area": "新界 · 荃景圍",
+      "popup_price": "水中健體班 $199–$290"
+    },
+    {
+      "name": "香港體育會（城門谷）",
+      "type": "prv",
+      "lat": 22.3715,
+      "lng": 114.178,
+      "area": "新界 · 城門谷",
+      "popup_price": "水中健體班 $199–$290"
+    },
+    {
+      "name": "香港體育會（九龍公園）",
+      "type": "prv",
+      "lat": 22.2998,
+      "lng": 114.1697,
+      "area": "九龍 · 九龍公園",
+      "popup_price": "水中健體班 $199–$290"
+    },
+    {
+      "name": "The Pool Things（觀塘）",
+      "type": "prv",
+      "lat": 22.3115,
+      "lng": 114.2265,
+      "area": "九龍 · 觀塘",
+      "popup_price": "燃脂 $200 / 復健 $250"
+    },
+    {
+      "name": "The Pool Things（摩士公園）",
+      "type": "prv",
+      "lat": 22.3386,
+      "lng": 114.1935,
+      "area": "九龍 · 黃大仙",
+      "popup_price": "燃脂 $200 / 復健 $250"
+    },
+    {
+      "name": "The Pool Things（堅尼地城）",
+      "type": "prv",
+      "lat": 22.2812,
+      "lng": 114.1281,
+      "area": "港島 · 堅尼地城",
+      "popup_price": "燃脂 $200 / 復健 $250"
+    },
+    {
+      "name": "The Pool Things（荔枝角）",
+      "type": "prv",
+      "lat": 22.3362,
+      "lng": 114.1468,
+      "area": "九龍 · 荔枝角",
+      "popup_price": "燃脂 $200 / 復健 $250"
+    },
+    {
+      "name": "The Pool Things（維多利亞公園）",
+      "type": "prv",
+      "lat": 22.2831,
+      "lng": 114.1908,
+      "area": "港島 · 銅鑼灣",
+      "popup_price": "燃脂 $200 / 復健 $250"
+    },
+    {
+      "name": "Merry Swimas（荔枝角公園）",
+      "type": "prv",
+      "lat": 22.3352,
+      "lng": 114.1478,
+      "area": "九龍 · 荔枝角公園",
+      "popup_price": "水中運動 $200 / 體驗班 $250"
+    }
+  ],
+  "stats": {
+    "ngo_median": null,
+    "ngo_min": null,
+    "ngo_max": null,
+    "private_median": null,
+    "all_median": null,
+    "all_min": null,
+    "all_max": null
+  },
+  "box_plot": {
+    "public": {
+      "min": null,
+      "q1": null,
+      "median": null,
+      "q3": null,
+      "max": null
+    },
+    "ngo": {
+      "min": null,
+      "q1": null,
+      "median": null,
+      "q3": null,
+      "max": null
+    },
+    "private": {
+      "min": null,
+      "q1": null,
+      "median": null,
+      "q3": null,
+      "max": null
+    },
+    "hspace": {
+      "min": null,
+      "q1": null,
+      "median": null,
+      "q3": null,
+      "max": null
+    }
+  }
+}

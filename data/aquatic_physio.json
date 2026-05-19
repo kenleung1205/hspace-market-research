@@ -1,0 +1,302 @@
+{
+  "meta": {
+    "category": "水中物理治療",
+    "category_en": "Aquatic Physiotherapy",
+    "updated": "2026-05-19",
+    "competitor_count": 8,
+    "competitor_course_count": 10
+  },
+  "hspace": {
+    "facility": 5,
+    "courses": []
+  },
+  "competitors": [
+    {
+      "org": "協康會青蔥計劃",
+      "org_short": "協康會青蔥計劃",
+      "course": "個別水療訓練（共用水療池）",
+      "type": "NGO",
+      "price": 1350.0,
+      "facility": 4,
+      "duration_min": 40,
+      "capacity": 1,
+      "area": "港島 · 薄扶林",
+      "lat": 22.271,
+      "lng": 114.132,
+      "membership": "無需會籍",
+      "notes": "2歲半至18歲有特殊學習需要兒童；需醫生/中醫物理治療轉介信；必須預繳4堂；與其他兒童共用水療池"
+    },
+    {
+      "org": "協康會青蔥計劃",
+      "org_short": "協康會青蔥計劃",
+      "course": "個別水療訓練（私人水療池）",
+      "type": "NGO",
+      "price": 2250.0,
+      "facility": 4,
+      "duration_min": 40,
+      "capacity": 1,
+      "area": "港島 · 薄扶林",
+      "lat": 22.271,
+      "lng": 114.132,
+      "membership": "無需會籍",
+      "notes": "2歲半至18歲有特殊學習需要兒童；需醫生/中醫物理治療轉介信；必須預繳4堂；獨享整個水療池"
+    },
+    {
+      "org": "養和醫院物理治療中心",
+      "org_short": "養和醫院物理治療中心",
+      "course": "水療 Hydrotherapy",
+      "type": "私立",
+      "price": 3470.0,
+      "facility": 5,
+      "duration_min": null,
+      "capacity": null,
+      "area": "港島 · 跑馬地",
+      "lat": null,
+      "lng": null,
+      "membership": "無需會籍",
+      "notes": "門診$3,470；半私家單人房$4,510；私家房/套房$5,190；非辦公時間/星期日/公眾假期雙倍收費；價格不含藥費；生效日期2025年8月1日"
+    },
+    {
+      "org": "香港關節炎及風濕病基金會 HKARF",
+      "org_short": "香港關節炎及風濕病基",
+      "course": "Water Exercise Programme（水中運動計劃）",
+      "type": "NGO",
+      "price": 60.0,
+      "facility": 2,
+      "duration_min": null,
+      "capacity": null,
+      "area": "多區（瑪麗醫院、東區醫院、博愛醫院及適健中心）",
+      "lat": null,
+      "lng": null,
+      "membership": "需由風濕科醫生、風濕病組織或香港復康會轉介",
+      "notes": "每期8節，$480（平均$60/節）；CSSA及醫療費用豁免受益人享50%折扣；適合自身免疫性風濕病患者"
+    },
+    {
+      "org": "香港中華基督教青年會 YMCA 九龍會所",
+      "org_short": "YMCA 九龍",
+      "course": "水中物理治療班",
+      "type": "NGO",
+      "price": 300.0,
+      "facility": 3,
+      "duration_min": null,
+      "capacity": null,
+      "area": "九龍 · 尖沙咀",
+      "lat": 22.2969,
+      "lng": 114.1722,
+      "membership": "需持醫生/物理治療師轉介信；首節前須完成物理治療師評估",
+      "notes": "單堂$300或4堂$1,000（平均$250/節）；由物理治療師主導，配合浮泡器材進行針對性伸展及肌力訓練；適合慢性腰背痛、膝關節痛或下肢乏力人士"
+    },
+    {
+      "org": "九龍醫院物理治療部（醫管局）",
+      "org_short": "九龍醫院物理治療部（",
+      "course": "水療（住院及門診）",
+      "type": "公立",
+      "price": null,
+      "facility": 3,
+      "duration_min": null,
+      "capacity": null,
+      "area": "九龍 · 九龍城",
+      "lat": null,
+      "lng": null,
+      "membership": "需醫管局轉介（住院/門診）",
+      "notes": "官方頁面明確列出「水療」為治療方法之一；主要服務住院及門診病人（腦神經科、兒科、胸肺科、精神科、骨科復康）；費用按醫管局收費標準"
+    },
+    {
+      "org": "Joint Dynamics",
+      "org_short": "Joint Dyna",
+      "course": "Hydrotherapy（水中物理治療）",
+      "type": "私立",
+      "price": 2080.0,
+      "facility": 4,
+      "duration_min": 45,
+      "capacity": 1,
+      "area": "港島 · 中環（JCC / 美利酒店）",
+      "lat": null,
+      "lng": null,
+      "membership": "無（按需預約）",
+      "notes": "個人治療（1對1），每節45分鐘；地點：JCC（羅便臣道70號）及美利酒店（棉樹路22號）；收費需直接查詢"
+    },
+    {
+      "org": "Joint Dynamics",
+      "org_short": "Joint Dyna",
+      "course": "Hydrotherapy（水中物理治療）",
+      "type": "私立",
+      "price": 1780.0,
+      "facility": 4,
+      "duration_min": 45,
+      "capacity": 1,
+      "area": "港島 · 中環（JCC / 美利酒店）",
+      "lat": null,
+      "lng": null,
+      "membership": "無（按需預約）",
+      "notes": "個人治療（1對1），每節45分鐘；地點：JCC（羅便臣道70號）及美利酒店（棉樹路22號）；收費需直接查詢"
+    },
+    {
+      "org": "Causeway Bay Physiotherapy Clinic",
+      "org_short": "Causeway B",
+      "course": "Hydrotherapy / Aquatic Therapy",
+      "type": "私立",
+      "price": null,
+      "facility": 3,
+      "duration_min": null,
+      "capacity": null,
+      "area": "港島 · 銅鑼灣（禮頓道29號）",
+      "lat": null,
+      "lng": null,
+      "membership": "無（按預約）",
+      "notes": "治療骨關節炎、類風濕關節炎、纖維肌痛、慢性疼痛、手術後復康、運動創傷；覆蓋兒童至長者；每日8am–9pm（預約制）；收費需直接聯絡"
+    },
+    {
+      "org": "Haqua Sports",
+      "org_short": "Haqua Spor",
+      "course": "Aquatic Therapy / Hydrotherapy Courses",
+      "type": "私立",
+      "price": null,
+      "facility": 3,
+      "duration_min": null,
+      "capacity": null,
+      "area": "地點未公開（需WhatsApp查詢）",
+      "lat": null,
+      "lng": null,
+      "membership": "無（公開報名）",
+      "notes": "適合傷患復康、手術後、慢性疾病（關節炎/腰背痛）、神經系統疾病、長者、運動員；涵蓋有氧、肌力、柔軟度、核心訓練；收費需WhatsApp查詢"
+    }
+  ],
+  "map_markers": [
+    {
+      "name": "h-Space 幸薈",
+      "type": "hs",
+      "lat": 22.2682,
+      "lng": 114.1333,
+      "area": "港島·薄扶林",
+      "popup_price": ""
+    },
+    {
+      "name": "協康會青蔥計劃",
+      "type": "ngo",
+      "lat": 22.271,
+      "lng": 114.132,
+      "area": "港島 · 薄扶林",
+      "popup_price": "個別水療訓練（共用水療池） $1350.0 / 個別水療訓練（私人水療池） $2250.0"
+    },
+    {
+      "name": "YMCA 九龍",
+      "type": "ngo",
+      "lat": 22.2969,
+      "lng": 114.1722,
+      "area": "九龍 · 尖沙咀",
+      "popup_price": "水中物理治療班 $300.0"
+    },
+    {
+      "name": "香港體育會（荃景圍）",
+      "type": "prv",
+      "lat": 22.3762,
+      "lng": 114.1134,
+      "area": "新界 · 荃景圍",
+      "popup_price": "水中健體班 $199–$290"
+    },
+    {
+      "name": "香港體育會（城門谷）",
+      "type": "prv",
+      "lat": 22.3715,
+      "lng": 114.178,
+      "area": "新界 · 城門谷",
+      "popup_price": "水中健體班 $199–$290"
+    },
+    {
+      "name": "香港體育會（九龍公園）",
+      "type": "prv",
+      "lat": 22.2998,
+      "lng": 114.1697,
+      "area": "九龍 · 九龍公園",
+      "popup_price": "水中健體班 $199–$290"
+    },
+    {
+      "name": "The Pool Things（觀塘）",
+      "type": "prv",
+      "lat": 22.3115,
+      "lng": 114.2265,
+      "area": "九龍 · 觀塘",
+      "popup_price": "燃脂 $200 / 復健 $250"
+    },
+    {
+      "name": "The Pool Things（摩士公園）",
+      "type": "prv",
+      "lat": 22.3386,
+      "lng": 114.1935,
+      "area": "九龍 · 黃大仙",
+      "popup_price": "燃脂 $200 / 復健 $250"
+    },
+    {
+      "name": "The Pool Things（堅尼地城）",
+      "type": "prv",
+      "lat": 22.2812,
+      "lng": 114.1281,
+      "area": "港島 · 堅尼地城",
+      "popup_price": "燃脂 $200 / 復健 $250"
+    },
+    {
+      "name": "The Pool Things（荔枝角）",
+      "type": "prv",
+      "lat": 22.3362,
+      "lng": 114.1468,
+      "area": "九龍 · 荔枝角",
+      "popup_price": "燃脂 $200 / 復健 $250"
+    },
+    {
+      "name": "The Pool Things（維多利亞公園）",
+      "type": "prv",
+      "lat": 22.2831,
+      "lng": 114.1908,
+      "area": "港島 · 銅鑼灣",
+      "popup_price": "燃脂 $200 / 復健 $250"
+    },
+    {
+      "name": "Merry Swimas（荔枝角公園）",
+      "type": "prv",
+      "lat": 22.3352,
+      "lng": 114.1478,
+      "area": "九龍 · 荔枝角公園",
+      "popup_price": "水中運動 $200 / 體驗班 $250"
+    }
+  ],
+  "stats": {
+    "ngo_median": 825.0,
+    "ngo_min": 60.0,
+    "ngo_max": 2250.0,
+    "private_median": 2080.0,
+    "all_median": 1780.0,
+    "all_min": 60.0,
+    "all_max": 3470.0
+  },
+  "box_plot": {
+    "public": {
+      "min": null,
+      "q1": null,
+      "median": null,
+      "q3": null,
+      "max": null
+    },
+    "ngo": {
+      "min": 60.0,
+      "q1": 240.0,
+      "median": 825.0,
+      "q3": 1575.0,
+      "max": 2250.0
+    },
+    "private": {
+      "min": 1780.0,
+      "q1": 1930.0,
+      "median": 2080.0,
+      "q3": 2775.0,
+      "max": 3470.0
+    },
+    "hspace": {
+      "min": null,
+      "q1": null,
+      "median": null,
+      "q3": null,
+      "max": null
+    }
+  }
+}

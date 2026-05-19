@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>h-Space 幸薈 — 市場調查儀表板</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+  :root {
+    --header:   #183029;
+    --accent:   #D9C89D;
+    --vitality: #A4493D;
+    --public:   #708573;
+    --ngo:      #50758B;
+    --private:  #F68D2E;
+    --bg:       #F4F1EA;
+    --card:     #FFFFFF;
+    --text:     #1C2B25;
+    --muted:    #7B6369;
+    --border:   #D6D2C4;
+    --header-h: 72px;
+    --tabs-h:   48px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans HK', 'PingFang HK', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ─── HEADER ─────────────────────────────────────────────── */
+  #site-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: var(--header);
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    gap: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .header-logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .header-divider {
+    width: 1px;
+    height: 30px;
+    background: rgba(217,200,157,0.3);
+  }
+  .header-meta {
+    flex: 1;
+  }
+  .header-subtitle {
+    font-size: 13px;
+    color: rgba(217,200,157,0.85);
+    font-weight: 400;
+  }
+  .header-updated {
+    font-size: 11px;
+    color: rgba(217,200,157,0.55);
+    margin-top: 1px;
+  }
+
+  /* ─── TAB BAR ─────────────────────────────────────────────── */
+  #tab-bar {
+    position: fixed;
+    top: var(--header-h);
+    left: 0; right: 0;
+    z-index: 999;
+    background: var(--header);
+    height: var(--tabs-h);
+    display: flex;
+    align-items: stretch;
+    border-bottom: 2px solid rgba(217,200,157,0.15);
+  }
+  .tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: rgba(217,200,157,0.65);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: color 0.2s, border-bottom 0.2s;
+    border-bottom: 3px solid transparent;
+    position: relative;
+    top: 2px; /* align with container border */
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--accent); }
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--vitality);
+  }
+  .tab-emoji { font-size: 15px; }
+
+  /* ─── MAIN CONTENT ────────────────────────────────────────── */
+  #main {
+    margin-top: calc(var(--header-h) + var(--tabs-h));
+    padding: 24px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ─── STATES: LOADING / ERROR / EMPTY ────────────────────── */
+  .state-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+    gap: 16px;
+    color: var(--muted);
+  }
+  .spinner {
+    width: 40px; height: 40px;
+    border: 4px solid var(--border);
+    border-top-color: var(--vitality);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .state-icon { font-size: 40px; line-height: 1; }
+  .state-title { font-size: 17px; font-weight: 600; color: var(--text); }
+  .state-sub   { font-size: 13px; color: var(--muted); }
+
+  /* ─── SECTION HEADING ─────────────────────────────────────── */
+  .section-heading {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-heading .tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--border);
+    color: var(--muted);
+  }
+
+  /* ─── SUMMARY CARDS ───────────────────────────────────────── */
+  .cards-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  .card-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .card-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--vitality);
+    line-height: 1;
+  }
+  .card-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  /* Course grid inside h-Space card */
+  .hs-course-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .hs-course-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .hs-course-name { color: var(--text); flex: 1; }
+  .hs-course-price {
+    font-weight: 700;
+    color: var(--vitality);
+    white-space: nowrap;
+  }
+
+  /* ─── CHART WRAPPERS ──────────────────────────────────────── */
+  .chart-section { margin-bottom: 28px; }
+  .chart-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+
+  /* ─── MAP ─────────────────────────────────────────────────── */
+  #map {
+    height: 400px;
+    width: 100%;
+    border-radius: 0;
+  }
+  .map-legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 10px 16px;
+    border-top: 1px solid var(--border);
+    background: var(--card);
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text);
+  }
+  .legend-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .legend-diamond {
+    width: 12px; height: 12px;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+    background: var(--vitality);
+    border: 2px solid white;
+  }
+
+  /* ─── COMPETITOR TABLE ────────────────────────────────────── */
+  .table-section { margin-bottom: 28px; }
+  .table-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  .comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .comp-table th {
+    background: #f0ede6;
+    font-weight: 600;
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .comp-table td {
+    padding: 8px 14px;
+    border-bottom: 1px solid #ece9e1;
+    vertical-align: top;
+  }
+  .comp-table tr:last-child td { border-bottom: none; }
+  .comp-table tr:hover td { background: #faf8f4; }
+  .type-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    color: white;
+  }
+  .badge-NGO     { background: var(--ngo); }
+  .badge-公立    { background: var(--public); }
+  .badge-私立    { background: var(--private); }
+
+  /* ─── FOOTER ──────────────────────────────────────────────── */
+  #footer {
+    margin-top: 40px;
+    padding: 24px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    line-height: 2;
+  }
+
+  /* ─── RESPONSIVE ──────────────────────────────────────────── */
+  @media (max-width: 640px) {
+    #main { padding: 16px 12px; }
+    .tab-btn { font-size: 11px; gap: 4px; }
+    .header-logo { font-size: 18px; }
+    .cards-row { grid-template-columns: 1fr; }
+  }
+
+  /* custom leaflet popup style */
+  .leaflet-popup-content-wrapper {
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .leaflet-popup-content { margin: 10px 14px; font-size: 13px; }
+  .popup-name { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+  .popup-area { font-size: 12px; color: #888; margin-bottom: 6px; }
+  .popup-price { font-size: 12px; color: #444; line-height: 1.7; }
+  .popup-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 3px;
+    color: white;
+    margin-top: 6px;
+  }
+
+  /* pulsing circle animation */
+  @keyframes pulse-ring {
+    0%   { transform: scale(0.5); opacity: 0.8; }
+    100% { transform: scale(2.5); opacity: 0; }
+  }
+  .pulse-ring {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: rgba(164, 73, 61, 0.4);
+    animation: pulse-ring 1.8s ease-out infinite;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── FIXED HEADER ──────────────────────────────────────────── -->
+<header id="site-header">
+  <div class="header-logo">h-Space 幸薈</div>
+  <div class="header-divider"></div>
+  <div class="header-meta">
+    <div class="header-subtitle">市場調查儀表板 · PHAB Hong Kong</div>
+    <div class="header-updated" id="header-updated">資料更新：—</div>
+  </div>
+</header>
+
+<!-- ─── STICKY TAB BAR ────────────────────────────────────────── -->
+<nav id="tab-bar"></nav>
+
+<!-- ─── MAIN CONTENT ──────────────────────────────────────────── -->
+<main id="main">
+  <div id="loading-state" class="state-box">
+    <div class="spinner"></div>
+    <div class="state-title">載入中…</div>
+  </div>
+  <div id="error-state"  class="state-box" style="display:none">
+    <div class="state-icon">⚠️</div>
+    <div class="state-title">載入失敗</div>
+    <div class="state-sub" id="error-msg"></div>
+  </div>
+  <div id="empty-state"  class="state-box" style="display:none">
+    <div class="state-icon">🔍</div>
+    <div class="state-title">資料收集中，敬請期待</div>
+    <div class="state-sub" id="empty-category"></div>
+  </div>
+  <div id="content" style="display:none">
+
+    <!-- 1. Summary cards -->
+    <section class="chart-section">
+      <div class="cards-row" id="cards-row"></div>
+    </section>
+
+    <!-- 2. Horizontal bar chart -->
+    <section class="chart-section">
+      <div class="section-heading">
+        📊 每課價格比較
+        <span class="tag" id="bar-count-tag"></span>
+      </div>
+      <div class="chart-wrap">
+        <div id="chart-bar"></div>
+      </div>
+    </section>
+
+    <!-- 3. Map -->
+    <section class="chart-section">
+      <div class="section-heading">🗺️ 機構地理分佈</div>
+      <div class="chart-wrap">
+        <div id="map"></div>
+        <div class="map-legend">
+          <div class="legend-item"><div class="legend-diamond"></div> h-Space 幸薈</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--ngo)"></div> NGO</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--public)"></div> 公立</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--private)"></div> 私立</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Scatter: price × facility -->
+    <section class="chart-section">
+      <div class="section-heading">🔵 每課價格 × 設施評分</div>
+      <div class="chart-wrap">
+        <div id="chart-scatter" style="height:440px"></div>
+      </div>
+    </section>
+
+    <!-- 5. Box plot -->
+    <section class="chart-section">
+      <div class="section-heading">📦 價格分佈（箱形圖）</div>
+      <div class="chart-wrap">
+        <div id="chart-box" style="height:440px"></div>
+      </div>
+    </section>
+
+    <!-- 6. Competitor table -->
+    <section class="table-section">
+      <div class="section-heading">
+        📋 競爭對手詳細資料
+        <span class="tag" id="table-count-tag"></span>
+      </div>
+      <div class="table-wrap">
+        <table class="comp-table" id="comp-table">
+          <thead>
+            <tr>
+              <th>機構</th>
+              <th>課程</th>
+              <th>類型</th>
+              <th>地區</th>
+              <th>價格（/堂）</th>
+              <th>時長</th>
+              <th>名額</th>
+            </tr>
+          </thead>
+          <tbody id="comp-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </div><!-- /#content -->
+</main>
+
+<!-- ─── FOOTER ────────────────────────────────────────────────── -->
+<footer id="footer">
+  資料來源：各機構官方網站及課程查詢（2026年） ·
+  由 <code>convert.py</code> 自動生成 ·
+  最後更新：<span id="footer-updated">—</span>
+</footer>
+
+<script>
+'use strict';
+
+/* ═══════════════════════════════════════════════════════════════
+   CONFIG
+═══════════════════════════════════════════════════════════════ */
+const TABS = [
+  { id: 'aquatic_fitness', label: '水中健體',    emoji: '🏊', file: 'data/aquatic_fitness.json' },
+  { id: 'aquatic_physio',  label: '水中物理治療', emoji: '🦽', file: 'data/aquatic_physio.json'  },
+  { id: 'yoga',            label: '瑜珈',         emoji: '🧘', file: 'data/yoga.json'             },
+  { id: 'mindfulness',     label: 'Mindfulness', emoji: '🌿', file: 'data/mindfulness.json'      },
+];
+
+const C = {
+  header:   '#183029',
+  accent:   '#D9C89D',
+  vitality: '#A4493D',
+  public:   '#708573',
+  ngo:      '#50758B',
+  private:  '#F68D2E',
+  bg:       '#F4F1EA',
+  card:     '#FFFFFF',
+  text:     '#1C2B25',
+  muted:    '#7B6369',
+  border:   '#D6D2C4',
+};
+
+// Color by type
+function typeColor(type) {
+  if (type === 'NGO')  return C.ngo;
+  if (type === '公立') return C.public;
+  if (type === '私立') return C.private;
+  return C.muted;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MAP STATE (module-level, never re-created)
+═══════════════════════════════════════════════════════════════ */
+let mapInstance   = null;
+let markersLayer  = null;
+
+/* ═══════════════════════════════════════════════════════════════
+   ECHART INSTANCES (dispose before re-init)
+═══════════════════════════════════════════════════════════════ */
+let chartBar     = null;
+let chartScatter = null;
+let chartBox     = null;
+
+// Single resize handler — registered once, delegates to current chart instances
+window.addEventListener('resize', () => {
+  chartBar     && chartBar.resize();
+  chartScatter && chartScatter.resize();
+  chartBox     && chartBox.resize();
+  mapInstance  && mapInstance.invalidateSize();
+});
+
+/* ═══════════════════════════════════════════════════════════════
+   BUILD TAB BAR
+═══════════════════════════════════════════════════════════════ */
+const tabBar = document.getElementById('tab-bar');
+TABS.forEach((tab, i) => {
+  const btn = document.createElement('button');
+  btn.className  = 'tab-btn' + (i === 0 ? ' active' : '');
+  btn.dataset.id = tab.id;
+  btn.innerHTML  = `<span class="tab-emoji">${tab.emoji}</span>${tab.label}`;
+  btn.addEventListener('click', () => switchTab(tab.id, tab.file));
+  tabBar.appendChild(btn);
+});
+
+/* ═══════════════════════════════════════════════════════════════
+   UTILITY
+═══════════════════════════════════════════════════════════════ */
+function $hkd(n) { return n == null ? 'N/A' : `$${n.toLocaleString()}`; }
+
+function showState(which) {
+  ['loading-state','error-state','empty-state','content'].forEach(id => {
+    document.getElementById(id).style.display = (id === which) ? '' : 'none';
+  });
+}
+
+function setActiveTab(id) {
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.id === id);
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SWITCH TAB
+═══════════════════════════════════════════════════════════════ */
+async function switchTab(tabId, file) {
+  setActiveTab(tabId);
+  showState('loading-state');
+
+  let data;
+  try {
+    const res = await fetch(file);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    data = await res.json();
+  } catch (e) {
+    showState('error-state');
+    document.getElementById('error-msg').textContent = String(e);
+    return;
+  }
+
+  renderDashboard(data);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RENDER DASHBOARD
+═══════════════════════════════════════════════════════════════ */
+function renderDashboard(data) {
+  const { meta, hspace, competitors, map_markers, stats, box_plot } = data;
+
+  // Update header + footer dates
+  document.getElementById('header-updated').textContent = `資料更新：${meta.updated}`;
+  document.getElementById('footer-updated').textContent  = meta.updated;
+
+  // Empty state: no competitor data
+  if (!competitors || competitors.length === 0) {
+    showState('empty-state');
+    document.getElementById('empty-category').textContent =
+      `${meta.category}（${meta.category_en}）`;
+    return;
+  }
+
+  showState('content');
+
+  renderCards(hspace, stats);
+  renderBarChart(hspace, competitors, meta);
+  renderMap(map_markers || []);
+  renderScatterChart(hspace, competitors);
+  renderBoxPlot(box_plot, competitors, hspace);
+  renderTable(competitors);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SUMMARY CARDS
+═══════════════════════════════════════════════════════════════ */
+function renderCards(hspace, stats) {
+  const row = document.getElementById('cards-row');
+  row.innerHTML = '';
+
+  // Card 1: h-Space courses
+  const sorted = [...hspace.courses].sort((a, b) => a.price - b.price);
+  const courseRows = sorted.map(c =>
+    `<div class="hs-course-row">
+       <span class="hs-course-name">${c.name}</span>
+       <span class="hs-course-price">${$hkd(c.price)}</span>
+     </div>`
+  ).join('');
+  row.insertAdjacentHTML('beforeend', `
+    <div class="card">
+      <div class="card-label">h-Space 幸薈 課程</div>
+      <div class="hs-course-grid">${courseRows || '<span style="color:var(--muted)">暫無課程資料</span>'}</div>
+    </div>`);
+
+  // Card 2: NGO median
+  row.insertAdjacentHTML('beforeend', `
+    <div class="card">
+      <div class="card-label">NGO 市場中位價</div>
+      <div class="card-value">${$hkd(stats.ngo_median)}</div>
+      <div class="card-sub">範圍 ${$hkd(stats.ngo_min)} – ${$hkd(stats.ngo_max)}</div>
+    </div>`);
+
+  // Card 3: Market median (excluding public)
+  row.insertAdjacentHTML('beforeend', `
+    <div class="card">
+      <div class="card-label">市場整體中位價（不含公立）</div>
+      <div class="card-value">${$hkd(stats.all_median)}</div>
+      <div class="card-sub">範圍 ${$hkd(stats.all_min)} – ${$hkd(stats.all_max)}</div>
+    </div>`);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CHART 1 — HORIZONTAL BAR CHART
+═══════════════════════════════════════════════════════════════ */
+function renderBarChart(hspace, competitors, meta) {
+  // Build unified bar list: competitor courses + h-Space courses
+  const bars = [];
+
+  competitors.forEach(c => {
+    if (c.price == null) return;
+    bars.push({
+      label: `${c.org_short}｜${c.course}`,
+      price: c.price,
+      type:  c.type,
+      isHSpace: false,
+    });
+  });
+
+  hspace.courses.forEach(c => {
+    bars.push({
+      label: c.name,
+      price: c.price,
+      type:  'h-Space',
+      isHSpace: true,
+    });
+  });
+
+  // Sort by price ascending
+  bars.sort((a, b) => a.price - b.price);
+
+  const n = bars.length;
+  const chartH = Math.max(820, n * 36);
+  const barEl  = document.getElementById('chart-bar');
+  barEl.style.height = chartH + 'px';
+
+  document.getElementById('bar-count-tag').textContent = `${n} 堂課程`;
+
+  if (chartBar) { chartBar.dispose(); chartBar = null; }
+  chartBar = echarts.init(barEl);
+
+  const yLabels = bars.map(b => b.label);
+
+  // Per-item colors and labels
+  const seriesData = bars.map(b => ({
+    value: b.price,
+    itemStyle: { color: b.isHSpace ? C.vitality : typeColor(b.type) },
+    label: {
+      show: true,
+      position: 'right',
+      formatter: `$${b.price}`,
+      fontWeight: b.isHSpace ? 'bold' : 'normal',
+      color: b.isHSpace ? C.vitality : C.muted,
+      fontSize: 12,
+    },
+  }));
+
+  // O(1) lookup for y-axis label formatter
+  const isHSpaceLabel = new Set(bars.filter(b => b.isHSpace).map(b => b.label));
+  const yAxisLabelFormatter = (val) => isHSpaceLabel.has(val) ? `{hs|${val}}` : val;
+
+  chartBar.setOption({
+    backgroundColor: C.card,
+    grid: { left: 220, right: 90, top: 16, bottom: 24, containLabel: false },
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'shadow' },
+      formatter: (p) => {
+        const b = bars[p[0].dataIndex];
+        return `<b>${b.label}</b><br>價格：${$hkd(b.price)}<br>類型：${b.type}`;
+      },
+    },
+    xAxis: {
+      type: 'value',
+      axisLabel: { formatter: v => `$${v}`, color: C.muted, fontSize: 11 },
+      splitLine: { lineStyle: { color: '#ece9e1' } },
+    },
+    yAxis: {
+      type: 'category',
+      data: yLabels,
+      axisLabel: {
+        fontSize: 12,
+        color: C.text,
+        width: 210,
+        overflow: 'truncate',
+        rich: {
+          hs: { color: C.vitality, fontWeight: 'bold', fontSize: 12 },
+        },
+        formatter: yAxisLabelFormatter,
+      },
+      axisTick: { show: false },
+      axisLine: { lineStyle: { color: C.border } },
+    },
+    series: [{
+      type: 'bar',
+      data: seriesData,
+      barMaxWidth: 28,
+    }],
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MAP (Leaflet)
+═══════════════════════════════════════════════════════════════ */
+function markerIcon(type) {
+  if (type === 'hs') {
+    // Diamond (rotated square)
+    return L.divIcon({
+      className: '',
+      html: `<div style="
+        width:18px;height:18px;
+        background:${C.vitality};
+        border:2.5px solid white;
+        transform:rotate(45deg);
+        box-shadow:0 2px 6px rgba(0,0,0,0.4);
+      "></div>`,
+      iconSize:   [18, 18],
+      iconAnchor: [9, 9],
+      popupAnchor:[0, -12],
+    });
+  }
+  const color = type === 'ngo' ? C.ngo
+              : type === 'pub' ? C.public
+              : type === 'prv' ? C.private
+              : C.muted;
+  return L.divIcon({
+    className: '',
+    html: `<div style="
+      width:14px;height:14px;
+      background:${color};
+      border:2px solid white;
+      border-radius:50%;
+      box-shadow:0 1px 4px rgba(0,0,0,0.35);
+    "></div>`,
+    iconSize:   [14, 14],
+    iconAnchor: [7, 7],
+    popupAnchor:[0, -10],
+  });
+}
+
+function popupHtml(m) {
+  const typeLabel = m.type === 'hs'  ? 'h-Space'
+                  : m.type === 'ngo' ? 'NGO'
+                  : m.type === 'pub' ? '公立'
+                  : m.type === 'prv' ? '私立'
+                  : m.type;
+  const color = m.type === 'hs'  ? C.vitality
+              : m.type === 'ngo' ? C.ngo
+              : m.type === 'pub' ? C.public
+              : m.type === 'prv' ? C.private
+              : C.muted;
+  const priceLines = m.popup_price
+    ? m.popup_price.split(' / ').map(s => `<div>${s}</div>`).join('')
+    : '';
+  return `<div class="popup-name" style="color:${color}">${m.name}</div>
+          <div class="popup-area">${m.area || ''}</div>
+          ${priceLines ? `<div class="popup-price">${priceLines}</div>` : ''}
+          <span class="popup-badge" style="background:${color}">${typeLabel}</span>`;
+}
+
+function renderMap(markers) {
+  if (!mapInstance) {
+    // First init
+    mapInstance = L.map('map', { zoomControl: true }).setView([22.32, 114.17], 11);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors',
+      maxZoom: 18,
+    }).addTo(mapInstance);
+    markersLayer = L.layerGroup().addTo(mapInstance);
+  } else {
+    markersLayer.clearLayers();
+  }
+
+  markers.forEach(m => {
+    if (m.lat == null || m.lng == null) return;
+
+    const icon = markerIcon(m.type);
+    const marker = L.marker([m.lat, m.lng], { icon }).bindPopup(popupHtml(m));
+    markersLayer.addLayer(marker);
+
+    // Pulsing ring for h-Space
+    if (m.type === 'hs') {
+      const pulseIcon = L.divIcon({
+        className: '',
+        html: `<div class="pulse-ring"></div>`,
+        iconSize:   [20, 20],
+        iconAnchor: [10, 10],
+      });
+      markersLayer.addLayer(L.marker([m.lat, m.lng], { icon: pulseIcon, interactive: false, zIndexOffset: -100 }));
+    }
+  });
+
+  // Fit bounds if there are markers with coords
+  const valid = markers.filter(m => m.lat != null && m.lng != null);
+  if (valid.length > 1) {
+    const bounds = L.latLngBounds(valid.map(m => [m.lat, m.lng]));
+    mapInstance.fitBounds(bounds, { padding: [30, 30] });
+  } else if (valid.length === 1) {
+    mapInstance.setView([valid[0].lat, valid[0].lng], 13);
+  }
+
+  // Force Leaflet to recalculate size after potential display:none toggle
+  setTimeout(() => mapInstance.invalidateSize(), 100);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CHART 2 — SCATTER (price × facility)
+═══════════════════════════════════════════════════════════════ */
+function renderScatterChart(hspace, competitors) {
+  if (chartScatter) { chartScatter.dispose(); chartScatter = null; }
+  chartScatter = echarts.init(document.getElementById('chart-scatter'));
+
+  // Group competitors by type
+  const byType = { NGO: [], '公立': [], '私立': [] };
+  competitors.forEach(c => {
+    if (c.price == null || c.facility == null) return;
+    const t = c.type;
+    if (byType[t]) byType[t].push([c.facility, c.price, c.org_short, c.course]);
+  });
+
+  // h-Space jitter: group by (facility, price) and offset x
+  const hsCourses = hspace.courses.filter(c => c.price != null);
+  // Build groups keyed by "facility_price"
+  const hsGroups = {};
+  hsCourses.forEach(c => {
+    const key = `${hspace.facility}_${c.price}`;
+    if (!hsGroups[key]) hsGroups[key] = [];
+    hsGroups[key].push(c);
+  });
+
+  const hsData = [];
+  Object.values(hsGroups).forEach(group => {
+    const jitters = group.length === 1 ? [0]
+                  : group.length === 2 ? [-0.15, 0.15]
+                  : group.length === 3 ? [-0.2, 0.0, 0.2]
+                  : group.map((_, i) => (i - (group.length - 1) / 2) * 0.2);
+    group.forEach((c, i) => {
+      hsData.push({
+        value: [hspace.facility + jitters[i], c.price],
+        name:  c.name,
+      });
+    });
+  });
+
+  // Facility star labels for x-axis
+  const facilityStars = v => {
+    const n = Math.round(v);
+    if (n < 1 || n > 5) return `${v}`;
+    return '★'.repeat(n) + '☆'.repeat(5 - n);
+  };
+
+  const seriesCompetitors = Object.entries(byType).map(([type, pts]) => ({
+    name: type,
+    type: 'scatter',
+    symbolSize: 10,
+    itemStyle: { color: typeColor(type), opacity: 0.8 },
+    data: pts.map(p => ({ value: [p[0], p[1]], name: p[2], course: p[3] })),
+    tooltip: {
+      formatter: p => `<b>${p.data.name}</b><br>${p.data.course}<br>設施：${facilityStars(p.data.value[0])}<br>價格：${$hkd(p.data.value[1])}`,
+    },
+  }));
+
+  // h-Space series with per-point labels
+  const hsSeriesData = hsData.map(d => ({
+    value: d.value,
+    name:  d.name,
+    label: {
+      show: true,
+      position: 'top',
+      formatter: d.name,
+      color: C.vitality,
+      fontWeight: 'bold',
+      fontSize: 11,
+      distance: 6,
+    },
+  }));
+
+  const hseries = {
+    name: 'h-Space',
+    type: 'scatter',
+    symbol: 'diamond',
+    symbolSize: 14,
+    itemStyle: { color: C.vitality, borderColor: 'white', borderWidth: 1.5 },
+    data: hsSeriesData,
+    label: { show: true },
+    tooltip: {
+      formatter: p => `<b>h-Space 幸薈</b><br>${p.data.name}<br>設施：★★★★★<br>價格：${$hkd(p.data.value[1])}`,
+    },
+    z: 10,
+  };
+
+  chartScatter.setOption({
+    backgroundColor: C.card,
+    grid: { left: 60, right: 30, top: 40, bottom: 60 },
+    legend: {
+      top: 8,
+      data: ['NGO', '公立', '私立', 'h-Space'],
+      textStyle: { color: C.text, fontSize: 12 },
+    },
+    tooltip: { trigger: 'item' },
+    xAxis: {
+      name: '設施評分',
+      nameLocation: 'middle',
+      nameGap: 32,
+      type: 'value',
+      min: 0.5, max: 5.5,
+      interval: 1,
+      axisLabel: {
+        formatter: v => {
+          const n = Math.round(v);
+          return (n >= 1 && n <= 5) ? facilityStars(n) : '';
+        },
+        fontSize: 13,
+        color: C.muted,
+      },
+      splitLine: { lineStyle: { color: '#ece9e1' } },
+    },
+    yAxis: {
+      name: '單堂價格（HKD）',
+      nameLocation: 'middle',
+      nameGap: 44,
+      type: 'value',
+      axisLabel: { formatter: v => `$${v}`, color: C.muted, fontSize: 11 },
+      splitLine: { lineStyle: { color: '#ece9e1' } },
+    },
+    series: [...seriesCompetitors, hseries],
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CHART 3 — BOX PLOT
+═══════════════════════════════════════════════════════════════ */
+function renderBoxPlot(box_plot, competitors, hspace) {
+  if (chartBox) { chartBox.dispose(); chartBox = null; }
+  chartBox = echarts.init(document.getElementById('chart-box'));
+
+  if (!box_plot) return;
+
+  const categories = ['公立', 'NGO', '私立', 'h-Space'];
+  const keys       = ['public', 'ngo', 'private', 'hspace'];
+  const colors     = [C.public, C.ngo, C.private, C.vitality];
+
+  // Box data: [min, Q1, median, Q3, max] — one per category, always 4 entries
+  const boxData = keys.map((k, i) => {
+    const b = box_plot[k];
+    if (!b) return { value: [0,0,0,0,0], itemStyle: { color: 'transparent' } };
+    return {
+      value: [b.min, b.q1, b.median, b.q3, b.max],
+      itemStyle: { color: colors[i] + '40', borderColor: colors[i], borderWidth: 2 },
+    };
+  });
+
+  // Build per-category price arrays for scatter overlay
+  const typeToCat = { '公立': 0, 'NGO': 1, '私立': 2 };
+  const ptsByCat  = [[], [], [], []];
+  competitors.forEach(c => {
+    if (c.price == null) return;
+    const idx = typeToCat[c.type];
+    if (idx !== undefined) ptsByCat[idx].push(c.price);
+  });
+  hspace.courses.forEach(c => {
+    if (c.price != null) ptsByCat[3].push(c.price);
+  });
+
+  const scatterSeries = categories.map((cat, ci) => ({
+    name: cat + ' 散點',
+    type: 'scatter',
+    data: ptsByCat[ci].map(v => [ci, v]),
+    symbolSize: 7,
+    itemStyle: { color: colors[ci], opacity: 0.75, borderColor: 'white', borderWidth: 1 },
+    tooltip: { formatter: p => `${cat}：${$hkd(p.data[1])}` },
+    z: 5,
+  }));
+
+  chartBox.setOption({
+    backgroundColor: C.card,
+    grid: { left: 60, right: 30, top: 30, bottom: 60 },
+    tooltip: {
+      trigger: 'item',
+      formatter: p => {
+        if (p.seriesType === 'boxplot') {
+          // dataIndex matches categories index since boxData always has 4 entries
+          const cat = categories[p.dataIndex];
+          const [mn, q1, med, q3, mx] = p.data.value;
+          return `<b>${cat}</b><br>最大：${$hkd(mx)}<br>Q3：${$hkd(q3)}<br>中位：${$hkd(med)}<br>Q1：${$hkd(q1)}<br>最小：${$hkd(mn)}`;
+        }
+        return `${$hkd(p.data[1])}`;
+      },
+    },
+    xAxis: {
+      type: 'category',
+      data: categories,
+      axisLabel: { fontSize: 13, color: C.text },
+      axisTick: { show: false },
+      axisLine: { lineStyle: { color: C.border } },
+    },
+    yAxis: {
+      type: 'value',
+      name: '單堂價格（HKD）',
+      nameLocation: 'middle',
+      nameGap: 44,
+      axisLabel: { formatter: v => `$${v}`, color: C.muted, fontSize: 11 },
+      splitLine: { lineStyle: { color: '#ece9e1' } },
+    },
+    series: [
+      {
+        name: '箱形圖',
+        type: 'boxplot',
+        data: boxData.filter(Boolean),
+        boxWidth: ['30%', '50%'],
+        tooltip: { show: false }, // handled by outer formatter
+      },
+      ...scatterSeries,
+    ],
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   COMPETITOR TABLE
+═══════════════════════════════════════════════════════════════ */
+function renderTable(competitors) {
+  const tbody = document.getElementById('comp-tbody');
+  document.getElementById('table-count-tag').textContent = `${competitors.length} 條記錄`;
+
+  tbody.innerHTML = [...competitors]
+    .sort((a, b) => (a.price ?? 0) - (b.price ?? 0))
+    .map(c => {
+      const badgeClass = c.type === 'NGO' ? 'badge-NGO'
+                       : c.type === '公立' ? 'badge-公立'
+                       : 'badge-私立';
+      return `<tr>
+        <td><b>${c.org_short}</b></td>
+        <td>${c.course}</td>
+        <td><span class="type-badge ${badgeClass}">${c.type}</span></td>
+        <td>${c.area || '—'}</td>
+        <td style="font-weight:600;color:var(--text)">${c.price != null ? $hkd(c.price) : 'N/A'}</td>
+        <td>${c.duration_min != null ? c.duration_min + ' 分鐘' : '—'}</td>
+        <td>${c.capacity != null ? c.capacity + ' 人' : '—'}</td>
+      </tr>`;
+    }).join('');
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   INIT: load first tab
+═══════════════════════════════════════════════════════════════ */
+switchTab(TABS[0].id, TABS[0].file);
+</script>
+</body>
+</html>

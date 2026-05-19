@@ -1,0 +1,638 @@
+{
+  "meta": {
+    "category": "水中健體",
+    "category_en": "Aquatic Fitness",
+    "updated": "2026-05-19",
+    "competitor_count": 11,
+    "competitor_course_count": 27
+  },
+  "hspace": {
+    "facility": 5,
+    "courses": [
+      {
+        "name": "水中健體體驗班",
+        "price": 140,
+        "duration_min": 60,
+        "capacity": 8
+      },
+      {
+        "name": "水中健體班",
+        "price": 260,
+        "duration_min": 60,
+        "capacity": 8
+      },
+      {
+        "name": "水中健體班（小班）",
+        "price": 460,
+        "duration_min": 60,
+        "capacity": 4
+      },
+      {
+        "name": "水中健體班 （個人）",
+        "price": 890,
+        "duration_min": 60,
+        "capacity": 1
+      },
+      {
+        "name": "水中Aerobic",
+        "price": 290,
+        "duration_min": 60,
+        "capacity": 8
+      },
+      {
+        "name": "水健護脊班",
+        "price": 290,
+        "duration_min": 60,
+        "capacity": 8
+      },
+      {
+        "name": "水Fit修身班",
+        "price": 290,
+        "duration_min": 60,
+        "capacity": 8
+      },
+      {
+        "name": "水袋核心訓練班",
+        "price": 200,
+        "duration_min": 90,
+        "capacity": 8
+      }
+    ]
+  },
+  "competitors": [
+    {
+      "org": "Merry Swimas",
+      "org_short": "Merry Swim",
+      "course": "Aqua Fitness 水中運動",
+      "type": "私立",
+      "price": 200.0,
+      "facility": 3,
+      "duration_min": 60,
+      "capacity": 8,
+      "area": "九龍 · 九龍公園 / 荔枝角公園",
+      "lat": 22.3352,
+      "lng": 114.1478,
+      "membership": "需要成為社員",
+      "notes": "入場費需自付；最少4人開班；5周內完成；可請假一次"
+    },
+    {
+      "org": "Merry Swimas",
+      "org_short": "Merry Swim",
+      "course": "水中運動體驗班",
+      "type": "私立",
+      "price": 250.0,
+      "facility": 3,
+      "duration_min": 60,
+      "capacity": 8,
+      "area": "九龍 · 荔枝角公園游泳池",
+      "lat": 22.3352,
+      "lng": 114.1478,
+      "membership": "新社員限定",
+      "notes": "最少4人開班；贈浮條一條；未曾參與水中運動班之新社員"
+    },
+    {
+      "org": "康樂及文化事務署（康文署）",
+      "org_short": "康文署",
+      "course": "水中健體訓練班",
+      "type": "公立",
+      "price": 15.0,
+      "facility": 2,
+      "duration_min": 60,
+      "capacity": 20,
+      "area": "全港各區",
+      "lat": 22.3627,
+      "lng": 114.1342,
+      "membership": "無需會籍",
+      "notes": "受政府資助；單堂約$10–$20；全期8–10堂約$100–$200；憑香港市民身份報名"
+    },
+    {
+      "org": "香港基督教女青年會 YWCA Y Fitness",
+      "org_short": "YWCA",
+      "course": "水中健體訓練班（SWH1907）",
+      "type": "NGO",
+      "price": 125.0,
+      "facility": 3,
+      "duration_min": 60,
+      "capacity": 8,
+      "area": "港島 · 西灣河",
+      "lat": 22.2969,
+      "lng": 114.1722,
+      "membership": "不一定需要（會員可享優惠）",
+      "notes": "全期$125/堂；非全期$135/堂；首次試玩$135；須報讀≥75%課堂"
+    },
+    {
+      "org": "香港復康會適健中心（HK Wellness Centre）",
+      "org_short": "香港復康會",
+      "course": "Aqua Fitness 水中健體體驗班",
+      "type": "NGO",
+      "price": 130.0,
+      "facility": 3,
+      "duration_min": 60,
+      "capacity": 8,
+      "area": "九龍 · 藍田",
+      "lat": 22.3064,
+      "lng": 114.2328,
+      "membership": "無需會籍",
+      "notes": "體驗班$130/堂；套票：12節$2,520 / 11節$2,310 / 10節$2,100 / 6節$1,260（均約$210/堂）"
+    },
+    {
+      "org": "香港復康會適健中心（HK Wellness Centre）",
+      "org_short": "香港復康會",
+      "course": "Aqua Fitness 水中健體",
+      "type": "NGO",
+      "price": 210.0,
+      "facility": 3,
+      "duration_min": 60,
+      "capacity": 8,
+      "area": "九龍 · 藍田",
+      "lat": 22.3064,
+      "lng": 114.2328,
+      "membership": "無需會籍",
+      "notes": "體驗班$130/堂；套票：12節$2,520 / 11節$2,310 / 10節$2,100 / 6節$1,260（均約$210/堂）"
+    },
+    {
+      "org": "香港體育會（HK Sport Association）",
+      "org_short": "香港體育會",
+      "course": "水中健體體驗班",
+      "type": "私立",
+      "price": 199.0,
+      "facility": 2,
+      "duration_min": 60,
+      "capacity": 16,
+      "area": "新界 · 荃景圍 / 城門谷；九龍 · 九龍公園",
+      "lat": 22.3762,
+      "lng": 114.1134,
+      "membership": "無需會籍",
+      "notes": "體驗班$199/堂；二人同行八折(約$232/堂)；歡迎機構合辦；WhatsApp 6538 8358"
+    },
+    {
+      "org": "香港體育會（HK Sport Association）",
+      "org_short": "香港體育會",
+      "course": "水中健體班",
+      "type": "私立",
+      "price": 290.0,
+      "facility": 2,
+      "duration_min": 60,
+      "capacity": 16,
+      "area": "新界 · 荃景圍 / 城門谷；九龍 · 九龍公園",
+      "lat": 22.3762,
+      "lng": 114.1134,
+      "membership": "無需會籍",
+      "notes": "體驗班$199/堂；二人同行八折(約$232/堂)；歡迎機構合辦；WhatsApp 6538 8358"
+    },
+    {
+      "org": "The Pool Things",
+      "org_short": "The Pool T",
+      "course": "水中燃脂運動班（Aqua Power Workout）",
+      "type": "私立",
+      "price": 200.0,
+      "facility": 2,
+      "duration_min": 60,
+      "capacity": 8,
+      "area": "多區（九龍公園、觀塘、摩士公園、堅尼地城、荔枝角、維多利亞公園）",
+      "lat": 22.3115,
+      "lng": 114.2265,
+      "membership": "無需會籍",
+      "notes": "7週內完成；最少3人成班；需繳$100器材按金（水中阻力板）；歡迎公司/團體自組班"
+    },
+    {
+      "org": "The Pool Things",
+      "org_short": "The Pool T",
+      "course": "水中舒展復健班（Aqua Rehab Stretch）",
+      "type": "私立",
+      "price": 250.0,
+      "facility": 2,
+      "duration_min": 45,
+      "capacity": 5,
+      "area": "多區（九龍公園、觀塘、摩士公園、堅尼地城、荔枝角、維多利亞公園）",
+      "lat": 22.3115,
+      "lng": 114.2265,
+      "membership": "無需會籍",
+      "notes": "5週內完成；最少2人成班；低強度復健，適合痛症人士；不需游泳及泳帽"
+    },
+    {
+      "org": "紀利華木球會",
+      "org_short": "紀利華木球會",
+      "course": "水中健體訓練班",
+      "type": "NGO",
+      "price": 150.0,
+      "facility": 3,
+      "duration_min": 60,
+      "capacity": 12,
+      "area": "未詳（依中心地點）",
+      "lat": 22.2712,
+      "lng": 114.1842,
+      "membership": "需要成為社員",
+      "notes": "按期報名；收費需向中心查詢"
+    },
+    {
+      "org": "香港中華基督教青年會 YMCA 九龍會所",
+      "org_short": "YMCA 九龍",
+      "course": "水中健體班",
+      "type": "NGO",
+      "price": 122.5,
+      "facility": 4,
+      "duration_min": 45,
+      "capacity": 20,
+      "area": "九龍 · 尖沙咀",
+      "lat": 22.2969,
+      "lng": 114.1722,
+      "membership": "不一定需要（會員享優先報名及費用優惠）",
+      "notes": "室內恆溫泳池；逢星期一至六朝早或晚間；收費需向前台查詢；針對關節炎、腰頸背痛"
+    },
+    {
+      "org": "香港中華基督教青年會 YMCA 九龍會所",
+      "org_short": "YMCA 九龍",
+      "course": "水中伸展運動班",
+      "type": "NGO",
+      "price": 145.0,
+      "facility": 4,
+      "duration_min": 45,
+      "capacity": 8,
+      "area": "九龍 · 尖沙咀",
+      "lat": 22.2969,
+      "lng": 114.1722,
+      "membership": "不一定需要（會員享優先報名及費用優惠）",
+      "notes": "室內恆溫泳池；逢星期一至六朝早或晚間；收費需向前台查詢；針對關節炎、腰頸背痛"
+    },
+    {
+      "org": "香港中華基督教青年會 YMCA 九龍會所",
+      "org_short": "YMCA 九龍",
+      "course": "水中健體復康運動班",
+      "type": "NGO",
+      "price": 145.0,
+      "facility": 4,
+      "duration_min": 45,
+      "capacity": 8,
+      "area": "九龍 · 尖沙咀",
+      "lat": 22.2969,
+      "lng": 114.1722,
+      "membership": "不一定需要（非會員可報名）",
+      "notes": "低強度水中伸展；舊生優先報名；適合長者、怕痛及初接觸人士；收費需查詢"
+    },
+    {
+      "org": "香港中華基督教青年會 YMCA 新界會所",
+      "org_short": "YMCA 新界",
+      "course": "綜合水中運動訓練班（Integrated Aqua Training）",
+      "type": "NGO",
+      "price": 150.0,
+      "facility": 3,
+      "duration_min": 90,
+      "capacity": 12,
+      "area": "新界 · 沙田",
+      "lat": 22.3835,
+      "lng": 114.187,
+      "membership": "不一定需要（非會員可報名）",
+      "notes": "朝早及晚間課程；加強訓練版90分鐘；收費需向分所查詢；2026年5–6月已招生"
+    },
+    {
+      "org": "香港中華基督教青年會 YMCA 新界會所",
+      "org_short": "YMCA 新界",
+      "course": "水中帶氧運動訓練班",
+      "type": "NGO",
+      "price": 95.0,
+      "facility": 3,
+      "duration_min": 60,
+      "capacity": 18,
+      "area": "新界 · 沙田",
+      "lat": 22.3835,
+      "lng": 114.187,
+      "membership": "不一定需要（非會員可報名）",
+      "notes": "朝早及晚間課程；加強訓練版90分鐘；收費需向分所查詢；2026年5–6月已招生"
+    },
+    {
+      "org": "香港中華基督教青年會 YMCA 新界會所",
+      "org_short": "YMCA 新界",
+      "course": "水中伸展運動班",
+      "type": "NGO",
+      "price": 95.0,
+      "facility": 3,
+      "duration_min": 60,
+      "capacity": 16,
+      "area": "新界 · 沙田",
+      "lat": 22.3835,
+      "lng": 114.187,
+      "membership": "不一定需要（非會員可報名）",
+      "notes": "朝早及晚間課程；加強訓練版90分鐘；收費需向分所查詢；2026年5–6月已招生"
+    },
+    {
+      "org": "香港中華基督教青年會 YMCA 港青游泳學院",
+      "org_short": "YMCA 港青",
+      "course": "先進水中健體班（Master Aquacise）",
+      "type": "NGO",
+      "price": 180.0,
+      "facility": 3,
+      "duration_min": 60,
+      "capacity": 8,
+      "area": "九龍 · 尖沙咀",
+      "lat": 22.295,
+      "lng": 114.1742,
+      "membership": "不一定需要（會員優先）",
+      "notes": ""
+    },
+    {
+      "org": "香港中華基督教青年會 YMCA 港青游泳學院",
+      "org_short": "YMCA 港青",
+      "course": "先進水中健康舞班",
+      "type": "NGO",
+      "price": 180.0,
+      "facility": 3,
+      "duration_min": 60,
+      "capacity": 8,
+      "area": "九龍 · 尖沙咀",
+      "lat": 22.295,
+      "lng": 114.1742,
+      "membership": "不一定需要（會員優先）",
+      "notes": ""
+    },
+    {
+      "org": "香港中華基督教青年會 YMCA 港青游泳學院",
+      "org_short": "YMCA 港青",
+      "course": "水中健康舞班",
+      "type": "NGO",
+      "price": 210.0,
+      "facility": 3,
+      "duration_min": 60,
+      "capacity": 8,
+      "area": "九龍 · 尖沙咀",
+      "lat": 22.295,
+      "lng": 114.1742,
+      "membership": "不一定需要（會員優先）",
+      "notes": ""
+    },
+    {
+      "org": "香港中華基督教青年會 YMCA 港青游泳學院",
+      "org_short": "YMCA 港青",
+      "course": "水中健體深水訓練班",
+      "type": "NGO",
+      "price": 295.0,
+      "facility": 3,
+      "duration_min": 60,
+      "capacity": 8,
+      "area": "九龍 · 尖沙咀",
+      "lat": 22.295,
+      "lng": 114.1742,
+      "membership": "不一定需要（會員優先）",
+      "notes": ""
+    },
+    {
+      "org": "香港中華基督教青年會 YMCA 港青游泳學院",
+      "org_short": "YMCA 港青",
+      "course": "水中伸展班",
+      "type": "NGO",
+      "price": 255.0,
+      "facility": 3,
+      "duration_min": 60,
+      "capacity": 8,
+      "area": "九龍 · 尖沙咀",
+      "lat": 22.295,
+      "lng": 114.1742,
+      "membership": "不一定需要（會員優先）",
+      "notes": ""
+    },
+    {
+      "org": "香港中華基督教青年會 YMCA 港青游泳學院",
+      "org_short": "YMCA 港青",
+      "course": "水中腰背班",
+      "type": "NGO",
+      "price": 255.0,
+      "facility": 3,
+      "duration_min": 60,
+      "capacity": 8,
+      "area": "九龍 · 尖沙咀",
+      "lat": 22.295,
+      "lng": 114.1742,
+      "membership": "不一定需要（會員優先）",
+      "notes": ""
+    },
+    {
+      "org": "香港中華基督教青年會 YMCA 港青游泳學院",
+      "org_short": "YMCA 港青",
+      "course": "水中膝健班",
+      "type": "NGO",
+      "price": 255.0,
+      "facility": 3,
+      "duration_min": 60,
+      "capacity": 8,
+      "area": "九龍 · 尖沙咀",
+      "lat": 22.295,
+      "lng": 114.1742,
+      "membership": "不一定需要（會員優先）",
+      "notes": ""
+    },
+    {
+      "org": "香港中華基督教青年會 YMCA 港青游泳學院",
+      "org_short": "YMCA 港青",
+      "course": "水中運動班:坐骨神經痛•寒背•脊椎側彎",
+      "type": "NGO",
+      "price": 255.0,
+      "facility": 3,
+      "duration_min": 60,
+      "capacity": 8,
+      "area": "九龍 · 尖沙咀",
+      "lat": 22.295,
+      "lng": 114.1742,
+      "membership": "不一定需要（會員優先）",
+      "notes": "透過水的特性及各式的協調運動，舒緩坐骨神經痛，改善腰部活動能力和核心肌耐力，提高身體的支撐力，從而舒緩寒背"
+    },
+    {
+      "org": "香港中華基督教青年會 YMCA 港青游泳學院",
+      "org_short": "YMCA 港青",
+      "course": "特別活動 : 水中運動班",
+      "type": "NGO",
+      "price": 255.0,
+      "facility": 3,
+      "duration_min": 60,
+      "capacity": 8,
+      "area": "九龍 · 尖沙咀",
+      "lat": 22.295,
+      "lng": 114.1742,
+      "membership": "不一定需要（會員優先）",
+      "notes": "水中運動班:肩部健康 (肩周炎和游泳肩) / 水中運動班:平衡與防跌 / 水中太極 / 水中帶氧運動訓練班"
+    },
+    {
+      "org": "康樂及文化事務署（康文署）葵盛游泳池",
+      "org_short": "康文署 葵盛",
+      "course": "水中健體訓練班（KWT260158HFX）",
+      "type": "公立",
+      "price": 80.0,
+      "facility": 2,
+      "duration_min": 60,
+      "capacity": 20,
+      "area": "新界 · 葵盛",
+      "lat": 22.3627,
+      "lng": 114.1342,
+      "membership": "無需會籍",
+      "notes": "$80為整期費用（非單堂計算）；2026年5月6日–6月24日逢星期一、三下午7–8時；14歲以上；抽籤報名；smartplay.lcsd.gov.hk"
+    }
+  ],
+  "map_markers": [
+    {
+      "name": "h-Space 幸薈",
+      "type": "hs",
+      "lat": 22.2682,
+      "lng": 114.1333,
+      "area": "港島·薄扶林",
+      "popup_price": "水中健體體驗班 $140 / 水中健體班 $260 / 水中健體班（小班） $460 / 水中健體班 （個人） $890 / 水中Aerobic $290 / 水健護脊班 $290 / 水Fit修身班 $290 / 水袋核心訓練班 $200"
+    },
+    {
+      "name": "Merry Swim",
+      "type": "prv",
+      "lat": 22.3352,
+      "lng": 114.1478,
+      "area": "九龍 · 九龍公園 / 荔枝角公園",
+      "popup_price": "Aqua Fitness 水中運動 $200.0 / 水中運動體驗班 $250.0"
+    },
+    {
+      "name": "康文署",
+      "type": "pub",
+      "lat": 22.3627,
+      "lng": 114.1342,
+      "area": "全港各區",
+      "popup_price": "水中健體訓練班 $15.0 / 水中健體訓練班（KWT260158HFX） $80.0"
+    },
+    {
+      "name": "YWCA",
+      "type": "ngo",
+      "lat": 22.2969,
+      "lng": 114.1722,
+      "area": "港島 · 西灣河",
+      "popup_price": "水中健體訓練班（SWH1907） $125.0 / 水中健體班 $122.5 / 水中伸展運動班 $145.0 / 水中健體復康運動班 $145.0"
+    },
+    {
+      "name": "香港復康會",
+      "type": "ngo",
+      "lat": 22.3064,
+      "lng": 114.2328,
+      "area": "九龍 · 藍田",
+      "popup_price": "Aqua Fitness 水中健體體驗班 $130.0 / Aqua Fitness 水中健體 $210.0"
+    },
+    {
+      "name": "香港體育會",
+      "type": "prv",
+      "lat": 22.3762,
+      "lng": 114.1134,
+      "area": "新界 · 荃景圍 / 城門谷；九龍 · 九龍公園",
+      "popup_price": "水中健體體驗班 $199.0 / 水中健體班 $290.0"
+    },
+    {
+      "name": "The Pool T",
+      "type": "prv",
+      "lat": 22.3115,
+      "lng": 114.2265,
+      "area": "多區（九龍公園、觀塘、摩士公園、堅尼地城、荔枝角、維多利亞公園）",
+      "popup_price": "水中燃脂運動班（Aqua Power Workout） $200.0 / 水中舒展復健班（Aqua Rehab Stretch） $250.0"
+    },
+    {
+      "name": "紀利華木球會",
+      "type": "ngo",
+      "lat": 22.2712,
+      "lng": 114.1842,
+      "area": "未詳（依中心地點）",
+      "popup_price": "水中健體訓練班 $150.0"
+    },
+    {
+      "name": "YMCA 新界",
+      "type": "ngo",
+      "lat": 22.3835,
+      "lng": 114.187,
+      "area": "新界 · 沙田",
+      "popup_price": "綜合水中運動訓練班（Integrated Aqua Training） $150.0 / 水中帶氧運動訓練班 $95.0 / 水中伸展運動班 $95.0"
+    },
+    {
+      "name": "YMCA 港青",
+      "type": "ngo",
+      "lat": 22.295,
+      "lng": 114.1742,
+      "area": "九龍 · 尖沙咀",
+      "popup_price": "先進水中健體班（Master Aquacise） $180.0 / 先進水中健康舞班 $180.0 / 水中健康舞班 $210.0 / 水中健體深水訓練班 $295.0 / 水中伸展班 $255.0 / 水中腰背班 $255.0 / 水中膝健班 $255.0 / 水中運動班:坐骨神經痛•寒背•脊椎側彎 $255.0 / 特別活動 : 水中運動班 $255.0"
+    },
+    {
+      "name": "香港體育會（城門谷）",
+      "type": "prv",
+      "lat": 22.3715,
+      "lng": 114.178,
+      "area": "新界 · 城門谷",
+      "popup_price": "水中健體班 $199–$290"
+    },
+    {
+      "name": "香港體育會（九龍公園）",
+      "type": "prv",
+      "lat": 22.2998,
+      "lng": 114.1697,
+      "area": "九龍 · 九龍公園",
+      "popup_price": "水中健體班 $199–$290"
+    },
+    {
+      "name": "The Pool Things（摩士公園）",
+      "type": "prv",
+      "lat": 22.3386,
+      "lng": 114.1935,
+      "area": "九龍 · 黃大仙",
+      "popup_price": "燃脂 $200 / 復健 $250"
+    },
+    {
+      "name": "The Pool Things（堅尼地城）",
+      "type": "prv",
+      "lat": 22.2812,
+      "lng": 114.1281,
+      "area": "港島 · 堅尼地城",
+      "popup_price": "燃脂 $200 / 復健 $250"
+    },
+    {
+      "name": "The Pool Things（荔枝角）",
+      "type": "prv",
+      "lat": 22.3362,
+      "lng": 114.1468,
+      "area": "九龍 · 荔枝角",
+      "popup_price": "燃脂 $200 / 復健 $250"
+    },
+    {
+      "name": "The Pool Things（維多利亞公園）",
+      "type": "prv",
+      "lat": 22.2831,
+      "lng": 114.1908,
+      "area": "港島 · 銅鑼灣",
+      "popup_price": "燃脂 $200 / 復健 $250"
+    }
+  ],
+  "stats": {
+    "ngo_median": 180.0,
+    "ngo_min": 95.0,
+    "ngo_max": 295.0,
+    "private_median": 225.0,
+    "all_median": 199.0,
+    "all_min": 15.0,
+    "all_max": 295.0
+  },
+  "box_plot": {
+    "public": {
+      "min": 15.0,
+      "q1": 31.25,
+      "median": 47.5,
+      "q3": 63.75,
+      "max": 80.0
+    },
+    "ngo": {
+      "min": 95.0,
+      "q1": 137.5,
+      "median": 180.0,
+      "q3": 255.0,
+      "max": 295.0
+    },
+    "private": {
+      "min": 199.0,
+      "q1": 200.0,
+      "median": 225.0,
+      "q3": 250.0,
+      "max": 290.0
+    },
+    "hspace": {
+      "min": 140.0,
+      "q1": 245.0,
+      "median": 290.0,
+      "q3": 332.5,
+      "max": 890.0
+    }
+  }
+}
